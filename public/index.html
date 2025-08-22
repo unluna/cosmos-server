@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简易区块链 DApp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <!-- 页面标题 -->
+    <header class="header">
+        <h1>🔗 简易区块链 DApp</h1>
+        <div class="status-bar">
+            <span id="blockchain-status">正在连接...</span>
+            <button id="refresh-btn" class="btn btn-small">🔄 刷新</button>
+        </div>
+    </header>
+
+    <!-- 区块链统计信息 -->
+    <section class="stats-section">
+        <h2>📊 区块链统计</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">区块数量</div>
+                <div class="stat-value" id="block-count">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">挖矿难度</div>
+                <div class="stat-value" id="difficulty">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">待处理交易</div>
+                <div class="stat-value" id="pending-tx">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">矿工奖励</div>
+                <div class="stat-value" id="mining-reward">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">用户总数</div>
+                <div class="stat-value" id="user-count">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">链状态</div>
+                <div class="stat-value" id="chain-valid">-</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要功能区域 -->
+    <div class="main-content">
+        <!-- 左侧面板 - 用户管理和操作 -->
+        <div class="left-panel">
+            <!-- 创建用户 -->
+            <section class="card">
+                <h3>👤 创建新用户</h3>
+                <div class="form-group">
+                    <input type="text" id="new-username" placeholder="输入用户名" maxlength="20">
+                    <button id="create-user-btn" class="btn btn-primary">创建用户</button>
+                </div>
+            </section>
+
+            <!-- 用户列表 -->
+            <section class="card">
+                <h3>👥 用户列表</h3>
+                <div id="users-list" class="users-container">
+                    <div class="loading">加载中...</div>
+                </div>
+            </section>
+
+            <!-- 代币铸造 -->
+            <section class="card">
+                <h3>🏭 代币铸造</h3>
+                <div class="form-group">
+                    <select id="mint-to-address" class="select-field">
+                        <option value="">选择接收地址</option>
+                    </select>
+                    <input type="number" id="mint-amount" placeholder="铸造数量" min="1" step="1">
+                    <button id="mint-tokens-btn" class="btn btn-success">铸造代币</button>
+                </div>
+            </section>
+
+            <!-- 代币转账 -->
+            <section class="card">
+                <h3>💸 代币转账</h3>
+                <div class="form-group">
+                    <select id="transfer-from" class="select-field">
+                        <option value="">选择发送者</option>
+                    </select>
+                    <select id="transfer-to" class="select-field">
+                        <option value="">选择接收者</option>
+                    </select>
+                    <input type="number" id="transfer-amount" placeholder="转账金额" min="0.01" step="0.01">
+                    <button id="transfer-btn" class="btn btn-warning">发送转账</button>
+                </div>
+            </section>
+
+            <!-- 挖矿 -->
+            <section class="card">
+                <h3>⛏️ 挖矿操作</h3>
+                <div class="form-group">
+                    <select id="miner-address" class="select-field">
+                        <option value="">选择矿工地址</option>
+                    </select>
+                    <button id="mine-btn" class="btn btn-danger">开始挖矿</button>
+                </div>
+                <div id="mining-progress" class="mining-progress hidden">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">挖矿中...</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 右侧面板 - 区块浏览器 -->
+        <div class="right-panel">
+            <!-- 区块浏览器 -->
+            <section class="card">
+                <h3>🔍 区块浏览器</h3>
+                <div class="browser-controls">
+                    <input type="number" id="block-height-input" placeholder="输入区块高度" min="0">
+                    <button id="search-block-btn" class="btn btn-secondary">查找区块</button>
+                </div>
+                <div id="blocks-container" class="blocks-container">
+                    <div class="loading">加载区块数据...</div>
+                </div>
+            </section>
+
+            <!-- 待处理交易 -->
+            <section class="card">
+                <h3>⏳ 待处理交易</h3>
+                <div id="pending-transactions" class="transactions-container">
+                    <div class="loading">加载交易数据...</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 消息通知区域 -->
+    <div id="notifications" class="notifications"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
